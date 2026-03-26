@@ -176,8 +176,9 @@ export default function Grass({
 
       // Sample patch density from texture pixel data
       if (patchesPixelData) {
-        const imgWidth = hillPatchesTexture!.image.width;
-        const imgHeight = hillPatchesTexture!.image.height;
+        const img = hillPatchesTexture!.image as HTMLImageElement;
+        const imgWidth = img.width;
+        const imgHeight = img.height;
         const x = Math.min(imgWidth - 1, Math.floor(uv.x * imgWidth));
         const y = Math.min(imgHeight - 1, Math.floor(uv.y * imgHeight)); // Use uv.y directly, consistent with hill_baked texture behavior
 
