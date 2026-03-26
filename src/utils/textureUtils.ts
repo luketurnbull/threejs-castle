@@ -8,7 +8,8 @@ export function getTexturePixelData(
     return null;
   }
 
-  const { width, height } = texture.image;
+  const image = texture.image as HTMLImageElement;
+  const { width, height } = image;
   if (!width || !height) {
     console.warn("Texture image has no dimensions.");
     return null;
@@ -24,7 +25,7 @@ export function getTexturePixelData(
     return null;
   }
 
-  context.drawImage(texture.image, 0, 0, width, height);
+  context.drawImage(image, 0, 0, width, height);
   const imageData = context.getImageData(0, 0, width, height);
   return imageData.data;
 }
